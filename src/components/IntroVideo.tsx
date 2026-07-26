@@ -40,18 +40,18 @@ export const IntroVideo: React.FC<IntroVideoProps> = ({ onComplete }) => {
           const rotations = [-12, 8, -6, 10, -8];
           const xOffsets = [-50, 40, -20, 30, -30];
           const colors = ["#38bdf8", "#7dd3fc", "#0369a1", "#0284c7", "#bae6fd"];
-          
+
           return (
             <motion.div
               key={src}
               initial={{ y: "-120vh", rotate: rotations[index], x: xOffsets[index], opacity: 1 }}
-              animate={{ 
-                y: phase === 'enter' ? 0 : "120vh", 
-                rotate: rotations[index], 
-                x: xOffsets[index] 
+              animate={{
+                y: phase === 'enter' ? 0 : "120vh",
+                rotate: rotations[index],
+                x: xOffsets[index]
               }}
               transition={{
-                y: phase === 'enter' 
+                y: phase === 'enter'
                   ? { delay: index * 0.4, duration: 1.2, type: "spring", bounce: 0.3 }
                   : { duration: 1, ease: "easeInOut" } // Exit simultaneously
               }}
