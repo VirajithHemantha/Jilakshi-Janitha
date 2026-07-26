@@ -5,10 +5,10 @@ import { IntroVideo } from "./components/IntroVideo";
 
 const INVITATION = {
   couple: {
-    bride: "ජිලක්ෂි",
-    groom: "ජනිත",
-    brideFull: "ජිලක්ෂි",
-    groomFull: "ජනිත",
+    bride: "ජනිත",
+    groom: "ජිලක්ෂි",
+    brideFull: "ජනිත",
+    groomFull: "ජිලක්ෂි",
   },
   date: {
     displayNumeric: "04 . 09 . 2026",
@@ -16,8 +16,8 @@ const INVITATION = {
     countdownTarget: "2026-09-04T10:00:00+05:30",
   },
   time: {
-    ceremonyStart: "පෙ.ව. 10:00",
-    ceremonyEnd: "ප.ව. 03:30",
+    ceremonyStart: "ප.ව. 04:00",
+    ceremonyEnd: "ප.ව. 10:00",
     registration: "පෙ.ව. 10:45",
     welcome: "දහවල් 12:30",
   },
@@ -330,17 +330,21 @@ export default function WeddingInvitation() {
             className="fixed inset-0 z-[100] bg-white flex items-center justify-center overflow-hidden"
           >
             {!hasStarted ? (
-              <div className="absolute inset-0 flex flex-col items-center justify-center z-[120] bg-white">
+              <div 
+                className="absolute inset-0 flex flex-col items-center justify-center z-[120] bg-cover bg-center"
+                style={{ backgroundImage: 'url("/pre/CI1A8263.jpg")' }}
+              >
+                <div className="absolute inset-0 bg-white/30" aria-hidden="true" />
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 1, delay: 0.5 }}
-                  className="text-center"
+                  className="text-center relative z-10 w-full h-full flex flex-col items-center justify-center"
                 >
                   <motion.div
                     animate={{ scale: [1, 1.05, 1] }}
                     transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                    className="mb-12"
+                    className="absolute top-8 left-0 right-0 md:relative md:top-auto md:mb-12"
                   >
                     <h2 className="text-4xl md:text-6xl text-[#0369a1] mb-2 drop-shadow-sm">
                       විවාහ මංගල්‍යය
@@ -350,25 +354,27 @@ export default function WeddingInvitation() {
                     </p>
                   </motion.div>
 
-                  <button
-                    onClick={() => setHasStarted(true)}
-                    className="group relative px-12 py-5 overflow-hidden rounded-full transition-all duration-500 hover:scale-105 active:scale-95 shadow-xl"
-                  >
-                    <div className="absolute inset-0 bg-[#0369a1] opacity-90 group-hover:opacity-100 transition-opacity" />
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
-                    <span className="relative z-10 font-bold text-white text-sm tracking-[0.35em]">
-                      ආරාධනය විවෘත කරන්න
-                    </span>
-                  </button>
+                  <div className="absolute bottom-20 left-0 right-0 flex flex-col items-center justify-center md:relative md:bottom-auto">
+                    <button
+                      onClick={() => setHasStarted(true)}
+                      className="group relative px-12 py-5 overflow-hidden rounded-full transition-all duration-500 hover:scale-105 active:scale-95 shadow-xl"
+                    >
+                      <div className="absolute inset-0 bg-[#0369a1] opacity-90 group-hover:opacity-100 transition-opacity" />
+                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
+                      <span className="relative z-10 font-bold text-white text-sm tracking-[0.35em]">
+                        ආරාධනය විවෘත කරන්න
+                      </span>
+                    </button>
 
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 0.6 }}
-                    transition={{ delay: 1.5 }}
-                    className="mt-8 text-[#0369a1]/60 text-[10px] tracking-[0.35em] font-bold"
-                  >
-                    ආරම්භ කිරීමට ක්ලික් කරන්න
-                  </motion.div>
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 1.5 }}
+                      className="mt-8 text-[#0369a1] text-[10px] tracking-[0.35em] font-bold drop-shadow-sm"
+                    >
+                      ආරම්භ කිරීමට ක්ලික් කරන්න
+                    </motion.div>
+                  </div>
                 </motion.div>
               </div>
             ) : (
@@ -593,7 +599,7 @@ export default function WeddingInvitation() {
                             වේලාව
                           </div>
                           <div className="text-sm md:text-base text-[#0369a1] tracking-wide font-bold">
-                            පෝරු උත්සවය {INVITATION.time.ceremonyStart}ට
+                            උත්සවය ආරම්භය {INVITATION.time.ceremonyStart}ට
                           </div>
                         </div>
                       </div>
@@ -649,7 +655,7 @@ export default function WeddingInvitation() {
                 <div className="mx-auto max-w-2xl w-full text-left bg-white border border-[#7dd3fc]/40 shadow-[0_30px_70px_-20px_rgba(45,90,39,0.1)] rounded-[2rem]">
                   <div className="p-8 md:p-12 space-y-8">
                     {[
-                      ["පෝරු උත්සවය", INVITATION.time.ceremonyStart],
+                      ["උත්සවය ආරම්භය", INVITATION.time.ceremonyStart],
                       ["උත්සවය අවසානය", INVITATION.time.ceremonyEnd],
                     ].map(([title, time]) => (
                       <div key={title} className="flex items-start gap-4">
@@ -1156,6 +1162,13 @@ export default function WeddingInvitation() {
 
                   <p className="text-[10px] md:text-xs tracking-[0.5em] text-[#0369a1]/50 font-bold">
                     © 2026 {INVITATION.couple.bride} සහ {INVITATION.couple.groom}
+                  </p>
+
+                  <p className="text-[#D4AF37] text-[10px] md:text-xs mt-6 font-sans tracking-wider font-semibold">
+                    Want a beautiful wedding website like this? Create yours with{" "}
+                    <a target="_blank" rel="noreferrer" className="text-[#0369a1] font-bold hover:text-[#D4AF37] underline transition-colors" href="https://wa.me/94707819074">
+                      invitemint
+                    </a>
                   </p>
                 </motion.div>
               </div>
