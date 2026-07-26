@@ -1,18 +1,19 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, MapPin, Calendar, Clock, Send, ChevronDown } from "lucide-react";
+import { IntroVideo } from "./components/IntroVideo";
 
 const INVITATION = {
   couple: {
-    bride: "ලක්ෂාණි",
-    groom: "රාහුල්",
-    brideFull: "ලක්ෂාණි",
-    groomFull: "රාහුල්",
+    bride: "ජිලක්ෂි",
+    groom: "ජනිත",
+    brideFull: "ජිලක්ෂි",
+    groomFull: "ජනිත",
   },
   date: {
-    displayNumeric: "30 . 07 . 2026",
-    displayLong: "බ්‍රහස්පතින්දා, 30 ජූලි 2026",
-    countdownTarget: "2026-07-30T10:00:00+05:30",
+    displayNumeric: "04 . 09 . 2026",
+    displayLong: "September 4, 2026",
+    countdownTarget: "2026-09-04T10:00:00+05:30",
   },
   time: {
     ceremonyStart: "පෙ.ව. 10:00",
@@ -21,12 +22,12 @@ const INVITATION = {
     welcome: "දහවල් 12:30",
   },
   venue: {
-    name: "Alora hotel & Family restaurant",
-    city: "Nugawela",
-    mapQuery: "Alora hotel & Family restaurant, Nugawela",
-    googleMapsLink: "https://www.google.com/maps/search/?api=1&query=Alora+hotel+Family+restaurant+Nugawela",
+    name: "Vihaga reception hall",
+    city: "",
+    mapQuery: "Vihaga reception hall",
+    googleMapsLink: "https://maps.app.goo.gl/Ni6VajQYDf1uvteYA?g_st=iw",
   },
-  rsvpContacts: ["රාහුල්: 071-XXXXXXX", "ලක්ෂාණි: 071-XXXXXXX", "පවුල: 071-XXXXXXX"],
+  rsvpContacts: ["ජනිත: 071-XXXXXXX", "ජිලක්ෂි: 071-XXXXXXX", "පවුල: 071-XXXXXXX"],
 } as const;
 
 const backgroundMusic = "/Brooklyn Duo - A Thousand Years [WEDDING VERSION].mp3";
@@ -210,7 +211,6 @@ export default function WeddingInvitation() {
   const [wishStatus, setWishStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
   const audioRef = React.useRef<HTMLAudioElement>(null);
-  const introVideoRef = React.useRef<HTMLVideoElement>(null);
 
   const submitToGoogleSheet = async (payload: Record<string, string>) => {
     if (!googleScriptUrl) {
@@ -327,22 +327,10 @@ export default function WeddingInvitation() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 1.2 } }}
-            className="fixed inset-0 z-[100] bg-black flex items-center justify-center overflow-hidden"
+            className="fixed inset-0 z-[100] bg-white flex items-center justify-center overflow-hidden"
           >
-            <video
-              ref={introVideoRef}
-              src="/Bride_and_groom_walking_garden_202606021456.mp4"
-              muted={!hasStarted}
-              playsInline
-              preload="auto"
-              className={`w-full h-full object-cover transition-all duration-[2000ms] ease-out ${!hasStarted ? "blur-xl scale-110 opacity-60" : "blur-0 scale-100 opacity-100"
-                }`}
-              onEnded={() => setIsOpened(true)}
-              onError={() => setIsOpened(true)}
-            />
-
-            {!hasStarted && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center z-[120] bg-black/40 backdrop-blur-[2px]">
+            {!hasStarted ? (
+              <div className="absolute inset-0 flex flex-col items-center justify-center z-[120] bg-white">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -354,25 +342,17 @@ export default function WeddingInvitation() {
                     transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                     className="mb-12"
                   >
-                    <h2 className="text-4xl md:text-6xl text-white mb-2 drop-shadow-2xl">
+                    <h2 className="text-4xl md:text-6xl text-[#0369a1] mb-2 drop-shadow-sm">
                       විවාහ මංගල්‍යය
                     </h2>
-                    <p className="text-xl md:text-2xl text-[#bae6fd] tracking-[0.3em] drop-shadow-lg">
+                    <p className="text-xl md:text-2xl text-[#0284c7] tracking-[0.3em]">
                       {INVITATION.couple.bride} සහ {INVITATION.couple.groom}
                     </p>
                   </motion.div>
 
                   <button
-                    onClick={() => {
-                      setHasStarted(true);
-
-                      if (introVideoRef.current) {
-                        introVideoRef.current.muted = false;
-                        introVideoRef.current.currentTime = 0;
-                        introVideoRef.current.play();
-                      }
-                    }}
-                    className="group relative px-12 py-5 overflow-hidden rounded-full transition-all duration-500 hover:scale-105 active:scale-95"
+                    onClick={() => setHasStarted(true)}
+                    className="group relative px-12 py-5 overflow-hidden rounded-full transition-all duration-500 hover:scale-105 active:scale-95 shadow-xl"
                   >
                     <div className="absolute inset-0 bg-[#0369a1] opacity-90 group-hover:opacity-100 transition-opacity" />
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
@@ -385,50 +365,14 @@ export default function WeddingInvitation() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 0.6 }}
                     transition={{ delay: 1.5 }}
-                    className="mt-8 text-white/50 text-[10px] tracking-[0.35em]"
+                    className="mt-8 text-[#0369a1]/60 text-[10px] tracking-[0.35em] font-bold"
                   >
                     ආරම්භ කිරීමට ක්ලික් කරන්න
                   </motion.div>
                 </motion.div>
               </div>
-            )}
-
-            {hasStarted && (
-              <>
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 2, delay: 0.5 }}
-                  className="absolute inset-0 flex flex-col items-center justify-start pt-16 md:pt-24 z-[105] pointer-events-none text-center px-6"
-                >
-                  <motion.h2
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 2, delay: 0.8 }}
-                    className="text-4xl md:text-7xl text-[#c5a059] mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)] font-bold"
-                  >
-                    විවාහ ආරාධනය
-                  </motion.h2>
-
-                  <motion.h3
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 2, delay: 1.4 }}
-                    className="text-2xl md:text-5xl text-[#c5a059] tracking-[0.25em] font-bold drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]"
-                  >
-                    {INVITATION.couple.bride} & {INVITATION.couple.groom}
-                  </motion.h3>
-                </motion.div>
-
-                <motion.button
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  onClick={() => setIsOpened(true)}
-                  className="absolute bottom-10 right-10 z-[110] px-8 py-3 bg-white/10 backdrop-blur-md text-white text-[10px] tracking-[0.35em] rounded-full border border-white/20 hover:bg-white/20 transition-all font-bold"
-                >
-                  ආරාධනයට පිවිසෙන්න
-                </motion.button>
-              </>
+            ) : (
+              <IntroVideo onComplete={() => setIsOpened(true)} />
             )}
           </motion.div>
         ) : (
@@ -560,16 +504,10 @@ export default function WeddingInvitation() {
                       </p>
 
                       <div className="flex flex-col items-center justify-center gap-2">
-                        <span className="text-sm md:text-base tracking-wider text-slate-700">
-                          වසන්ත විජේසිරි මැතිතුමාගේ සහ එම මැතිනියගේ ආදරණීය දියණිය
-                        </span>
                         <span className="text-xl md:text-2xl font-bold text-[#0284c7] my-1">
                           {INVITATION.couple.brideFull}
                         </span>
                         <span className="text-2xl text-[#0284c7] italic my-2">සමඟ</span>
-                        <span className="text-sm md:text-base tracking-wider text-slate-700">
-                          ගාමිණී රත්නසිරි මැතිතුමාගේ සහ එම මැතිනියගේ ආදරණීය පුතණුවන්
-                        </span>
                         <span className="text-xl md:text-2xl font-bold text-[#0284c7] my-1">
                           {INVITATION.couple.groomFull}
                         </span>
