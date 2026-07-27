@@ -32,7 +32,7 @@ const INVITATION = {
 
 const backgroundMusic = "/Brooklyn Duo - A Thousand Years [WEDDING VERSION].mp3";
 const googleScriptUrl =
-  "https://script.google.com/macros/s/AKfycbw3f4cbJzxOlp5p5EMcg8m-TXZjcy7v2TkdqQUfoUA2CgV1Zl_YURgdMHQuVlTMBDu86w/exec";
+  "https://script.google.com/macros/s/AKfycbzOO0aaem2gP9B8fb0poTE0ebuQWgfrpsV-WfkFPYDHOE0JeSZDNxoq8uNHeQ8R4uy21A/exec";
 
 const HERO_BACKGROUND_IMAGE = "/ChatGPT Image May 22, 2026, 12_24_57 AM.png";
 const DETAILS_BACKGROUND_IMAGE = "/ChatGPT Image May 22, 2026, 12_26_02 AM.png";
@@ -217,12 +217,15 @@ export default function WeddingInvitation() {
       throw new Error("Google Script URL tl ilid ke;");
     }
 
-    const response = await fetch(googleScriptUrl, {
-      method: "POST",
-      body: new URLSearchParams(payload),
-    });
-
-    if (!response.ok) {
+    try {
+      await fetch(googleScriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        body: new URLSearchParams(payload),
+      });
+      // In no-cors mode, the response is opaque, so we can't check response.ok
+      // We assume success if the fetch didn't throw a network error
+    } catch (e) {
       throw new Error("b,a,Su id¾:l fkdùh");
     }
   };
@@ -242,7 +245,6 @@ export default function WeddingInvitation() {
         action: "rsvp",
         name: rsvpForm.name.trim(),
         guests: rsvpForm.guests,
-        dietaryNotes: "",
       });
 
       setRsvpStatus("success");
@@ -330,7 +332,7 @@ export default function WeddingInvitation() {
             className="fixed inset-0 z-[100] bg-white flex items-center justify-center overflow-hidden"
           >
             {!hasStarted ? (
-              <div 
+              <div
                 className="absolute inset-0 flex flex-col items-center justify-center z-[120] bg-cover bg-center"
                 style={{ backgroundImage: 'url("/pre/CI1A8263.jpg")' }}
               >
@@ -960,7 +962,10 @@ export default function WeddingInvitation() {
                             setRsvpForm((prev) => ({ ...prev, guests: "1" }));
                           }}
                           aria-pressed={rsvpForm.guests !== "0"}
-                          className="w-full bg-[#f3f3f3] hover:bg-slate-200 text-slate-700 py-5 md:py-6 rounded-xl text-[11px] md:text-sm tracking-wide transition-all shadow-sm flex items-center justify-center px-4 leading-relaxed active:scale-[0.98]"
+                          className={`w-full py-5 md:py-6 rounded-xl text-[11px] md:text-sm tracking-wide transition-all shadow-sm flex items-center justify-center px-4 leading-relaxed active:scale-[0.98] ${rsvpForm.guests !== "0"
+                            ? "bg-[#0369a1] text-white font-bold"
+                            : "bg-[#f3f3f3] hover:bg-slate-200 text-slate-700"
+                            }`}
                         >
                           ඔව්, මම ආදරයෙන් පැමිණෙන්නම්!
                         </button>
@@ -972,7 +977,10 @@ export default function WeddingInvitation() {
                             setRsvpForm((prev) => ({ ...prev, guests: "0" }));
                           }}
                           aria-pressed={rsvpForm.guests === "0"}
-                          className="w-full bg-[#f3f3f3] hover:bg-slate-200 text-slate-700 py-5 md:py-6 rounded-xl text-[11px] md:text-sm tracking-wide transition-all shadow-sm flex items-center justify-center px-4 leading-relaxed active:scale-[0.98]"
+                          className={`w-full py-5 md:py-6 rounded-xl text-[11px] md:text-sm tracking-wide transition-all shadow-sm flex items-center justify-center px-4 leading-relaxed active:scale-[0.98] ${rsvpForm.guests === "0"
+                            ? "bg-[#0369a1] text-white font-bold"
+                            : "bg-[#f3f3f3] hover:bg-slate-200 text-slate-700"
+                            }`}
                         >
                           කණගාටුයි, මට පැමිණිය නොහැක. නමුත් මගේ ආශීර්වාදය ඔබ සමඟයි.
                         </button>
